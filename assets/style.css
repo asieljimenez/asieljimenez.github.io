@@ -1100,9 +1100,11 @@ section>*:not(.cube):not(.cam):not(.edge) {
     .cam.marte {
         display: flex;
         flex-direction: column;
-        width: auto;
+        position: absolute;
+        bottom: 0;
+        width: 100%;
         height: auto;
-        margin: 30px -6vw 0;
+        margin: 0 0 0 -6vw;
     }
 
     .cam.marte canvas {
@@ -1129,6 +1131,6 @@ section>*:not(.cube):not(.cam):not(.edge) {
     }
 
     section#proyectos:not(#inicio):not(#contacto) {
-        padding-bottom: 46px;
+        padding-bottom: 440px; /* espacio para el globo de texto y Marte */
     }
 }
