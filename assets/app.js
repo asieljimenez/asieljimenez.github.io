@@ -56,8 +56,9 @@ const CAM = {
   proyectos: [['vaca', 'astronauta', 'r', 'Vaca', ['Misión: elegir un proyecto.', 'Filtra por sitios web, apps móviles o escritorio.', 'Toca una tarjeta y aterrizas en el detalle.']]],
   servicios: [['jirafa', 'chef', 'l', 'Jirafa', ['Hoy cocino: diseño recién horneado.', 'Interfaces con sabor y animaciones al punto.', '¿Quieres algo a tu medida?']], ['cerdo', 'pirata', 'r', 'Cerdo', ['¡Arrr! Buscamos tesoros: webs, apps y más.', 'Móvil con Capacitor, escritorio con Electron.', 'El mapa del tesoro termina en el contacto.']]]
 };
-$$('section').forEach(s => (CAM[s.id] || []).forEach(([c, k, side, name, L]) => { const d = document.createElement('div'); d.className = 'cam ' + side; d.innerHTML = '<div class="bub"></div><canvas></canvas>'; s.append(d); const go = talk($('.bub', d), name, L); World3D.mount($('canvas', d), { grid: 2, cy: 4.6, cz: 12, ly: 1.8, actors: [{ c, s: k, x: 0, z: 0, r: .35 }], onPick: () => { S.pop(); go(); } }); }));
+$$('section').forEach(s => (CAM[s.id] || []).forEach(([c, k, side, name, L]) => { const d = document.createElement('div'); d.className = 'cam ' + side + (s.id === 'proyectos' ? ' marte' : ''); d.innerHTML = '<div class="bub"></div><canvas></canvas>'; s.append(d); const go = talk($('.bub', d), name, L); World3D.mount($('canvas', d), { mars: s.id === 'proyectos', grid: 2, cy: 4.6, cz: 12, ly: 1.8, actors: [{ c, s: k, x: 0, z: 0, r: .35 }], onPick: () => { S.pop(); go(); } }); }));
 const g1 = talk($('#b1'), 'Asiel', ['Hola, soy Asiel Jiménez.', 'Diseño y desarrollo sitios web, apps móviles y de escritorio.', 'Toca a mi amigo el perro: ¡salta!']);
+World3D.clouds($('#inicio'));
 World3D.mount($('#c1'), { asiel: { x: -.6, z: 0 }, grid: 5, follow: $('#b1'), onPick: () => { S.pop(); g1(); }, actors: [{ c: 'perro', s: 'vaquero', x: 2, z: 1.4, r: -.6 }] });
 const g2 = talk($('#b2'), 'Asiel', ['¿Tienes una idea? Hablemos.', 'Respondo con gusto: web, app móvil o de escritorio.', 'La caballera de al lado cuida el castillo.']);
 World3D.mount($('#c2'), { asiel: { x: -.6, z: 0 }, grid: 5, follow: $('#b2'), onPick: () => { S.pop(); g2(); }, actors: [{ c: 'oveja', s: 'caballero', x: 2, z: 1.2, r: -.6 }] });
